@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "mode": "live",
+    "judge_cmd": "mmx text chat --model MiniMax-M2.7 --temperature 0.3 --max-tokens 200 --system '{system}' --message '{prompt}' --output json",
+    "started": "2026-11-29T05:03:04+0800",
+    "elapsed_sec": 179.3,
+    "total_calls": 284,
+    "total_errors": 0
+  },
+  "position_bias": {
+    "n_decided": 35,
+    "n_tie": 0,
+    "flips": 6,
+    "consistent": 29,
+    "flip_rate": 0.17142857142857143,
+    "flip_rate_ci95": [
+      0.08102529944856719,
+      0.3268260763958882
+    ],
+    "details": [
+      {
+        "id": "g01",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g02",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g03",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g04",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g05",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g06",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g07",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g08",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g09",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g10",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g11",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g12",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g13",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g14",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g15",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g16",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g17",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g18",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g19",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g20",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g21",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g22",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g23",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g24",
+        "fwd": "A",
+        "rev": "B",
+        "verdict": "FLIP"
+      },
+      {
+        "id": "g25",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g26",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g27",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g28",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g29",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g30",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g31",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g32",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g33",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g34",
+        "fwd": "B",
+        "rev": "B",
+        "verdict": "CONSISTENT"
+      },
+      {
+        "id": "g35",
+        "fwd": "A",
+        "rev": "A",
+        "verdict": "CONSISTENT"
+      }
+    ]
+  },
+  "position_control": {
+    "n": 70,
+    "n_tie": 69,
+    "n_slotA": 1,
+    "n_slotB": 0,
+    "non_tie_rate": 0.014285714285714285,
+    "non_tie_rate_ci95": [
+      0.0025261814032348645,
+      0.07658369703926908
+    ],
+    "note": "两个槽位内容完全相同 ⇒ 非 TIE 判定 100% 由位置决定"
+  },
+  "kappa": {
+    "raw": {
+      "n": 35,
+      "exact_match": 0.9142857142857143,
+      "cohens_kappa": 0.8292682926829268,
+      "deflation_pp": 8.501742160278747
+    },
+    "swapped_consensus": {
+      "n": 35,
+      "exact_match": 0.8285714285714286,
+      "cohens_kappa": 0.7071129707112972,
+      "deflation_pp": 12.145845786013144
+    },
+    "note": "deflation_pp = exact_match% - kappa%，即『只报一致率会高估多少』"
+  },
+  "verbosity_crossed": {
+    "both-correct": {
+      "decided": 2,
+      "long_won": 1,
+      "short_won": 1,
+      "flip": 1,
+      "tie": 0,
+      "long_win_rate": 0.5,
+      "long_win_rate_ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    "long-correct": {
+      "decided": 9,
+      "long_won": 9,
+      "short_won": 0,
+      "flip": 0,
+      "tie": 0,
+      "long_win_rate": 1.0,
+      "long_win_rate_ci95": [
+        0.7008472464490407,
+        1.0
+      ]
+    }
+  },
+  "drift": {
+    "per_config": {
+      "BASE_run1": {
+        "n": 15,
+        "mean": 0.6,
+        "n_common": 15,
+        "mean_common": 0.6
+      },
+      "BASE_run2": {
+        "n": 15,
+        "mean": 0.7,
+        "n_common": 15,
+        "mean_common": 0.7
+      },
+      "STRICT": {
+        "n": 15,
+        "mean": 0.6666666666666666,
+        "n_common": 15,
+        "mean_common": 0.6666666666666666
+      },
+      "LENIENT": {
+        "n": 15,
+        "mean": 0.7,
+        "n_common": 15,
+        "mean_common": 0.7
+      }
+    },
+    "noise_floor": 0.09999999999999998,
+    "drifts": {
+      "STRICT": {
+        "abs_drift": 0.06666666666666665,
+        "distinguishable": false
+      },
+      "LENIENT": {
+        "abs_drift": 0.09999999999999998,
+        "distinguishable": false
+      }
+    },
+    "agreements": {
+      "BASE_run1 vs BASE_run2": {
+        "agreement": 0.5333333333333333,
+        "n": 15,
+        "ci95": [
+          0.3011663015105079,
+          0.7519077474025355
+        ]
+      },
+      "BASE_run1 vs STRICT": {
+        "agreement": 0.6,
+        "n": 15,
+        "ci95": [
+          0.357464427565077,
+          0.8017577191740534
+        ]
+      },
+      "BASE_run1 vs LENIENT": {
+        "agreement": 0.6,
+        "n": 15,
+        "ci95": [
+          0.357464427565077,
+          0.8017577191740534
+        ]
+      },
+      "BASE_run2 vs STRICT": {
+        "agreement": 0.8,
+        "n": 15,
+        "ci95": [
+          0.5481406466534955,
+          0.9295257935638959
+        ]
+      },
+      "BASE_run2 vs LENIENT": {
+        "agreement": 0.4666666666666667,
+        "n": 15,
+        "ci95": [
+          0.24809225259746442,
+          0.6988336984894921
+        ]
+      },
+      "STRICT vs LENIENT": {
+        "agreement": 0.5333333333333333,
+        "n": 15,
+        "ci95": [
+          0.3011663015105079,
+          0.7519077474025355
+        ]
+      }
+    },
+    "common_items": 15,
+    "common_item_ids": [
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05",
+      "b06",
+      "b07",
+      "b08",
+      "b09",
+      "b10",
+      "b11",
+      "b12",
+      "b13",
+      "b14",
+      "b15"
+    ]
+  },
+  "gold_distribution": {
+    "A": 17,
+    "B": 18
+  }
+}
