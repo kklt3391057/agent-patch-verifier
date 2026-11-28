@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-11-22T16:08:00+08:00",
+  "topic": "LLM-as-a-Judge position/verbosity/self-preference bias calibration",
+  "n_pairs": 600,
+  "scenarios": [
+    {
+      "label": "负控制: 零偏差裁判",
+      "judge_params": {
+        "b_pos": 0.0,
+        "b_verb": 0.0,
+        "b_self": 0.0,
+        "noise": 0.25,
+        "tie_p": 0.02
+      },
+      "metrics": {
+        "position_consistency_rate": 0.6383333333333333,
+        "position_consistency_rate_lowgap": 0.4930555555555556,
+        "position_consistency_rate_highgap": 0.7514619883040936,
+        "n_highgap": 342,
+        "position_flip_rate": 0.3616666666666667,
+        "slot1_pick_rate_all": 0.5127551020408163,
+        "slot1_pick_rate_lowgap": 0.49645390070921985,
+        "position_bias_measured": -0.003546099290780147,
+        "verbosity_bias_measured": 0.012820512820512775,
+        "self_preference_measured": 0.03947368421052633,
+        "n_pairs": 600,
+        "n_lowgap": 144,
+        "n_verb_obs": 78,
+        "n_self_obs": 76
+      },
+      "beta_estimated": 0.11729168355076626,
+      "raw_win_rate_x": 0.4939965694682676,
+      "true_win_rate_x": 0.491128035042552,
+      "bt_corrected_win_rate_x": 0.4812603935860224,
+      "abs_err_raw": 0.0028685344257156076,
+      "abs_err_bt": 0.009867641456529574,
+      "kappa_raw": 0.6296110916462285,
+      "kappa_bt": 0.6229416115631239,
+      "kappa_swap_confirm": 0.7122582231450115,
+      "swap_confirm": {
+        "decisive_pairs": 383,
+        "coverage": 0.6383333333333333,
+        "x_win_rate_decisive": 0.4699738903394256,
+        "x_wins": 180,
+        "y_wins": 203
+      }
+    },
+    {
+      "label": "强偏差裁判 (pos/verb/self 全开)",
+      "judge_params": {
+        "b_pos": 0.95,
+        "b_verb": 0.7,
+        "b_self": 0.85,
+        "noise": 0.25,
+        "tie_p": 0.02
+      },
+      "metrics": {
+        "position_consistency_rate": 0.6,
+        "position_consistency_rate_lowgap": 0.5416666666666666,
+        "position_consistency_rate_highgap": 0.6461988304093568,
+        "n_highgap": 342,
+        "position_flip_rate": 0.4,
+        "slot1_pick_rate_all": 0.6460101867572157,
+        "slot1_pick_rate_lowgap": 0.6702127659574468,
+        "position_bias_measured": 0.17021276595744683,
+        "verbosity_bias_measured": 0.12337662337662336,
+        "self_preference_measured": 0.2564102564102564,
+        "n_pairs": 600,
+        "n_lowgap": 144,
+        "n_verb_obs": 77,
+        "n_self_obs": 78
+      },
+      "beta_estimated": 1.3357051546191905,
+      "raw_win_rate_x": 0.6179966044142614,
+      "true_win_rate_x": 0.491128035042552,
+      "bt_corrected_win_rate_x": 0.4736704460158672,
+      "abs_err_raw": 0.12686856937170943,
+      "abs_err_bt": 0.01745758902668476,
+      "kappa_raw": 0.6346132990748542,
+      "kappa_bt": 0.6329458873255103,
+      "kappa_swap_confirm": 0.7216638317612494,
+      "swap_confirm": {
+        "decisive_pairs": 360,
+        "coverage": 0.6,
+        "x_win_rate_decisive": 0.45555555555555555,
+        "x_wins": 164,
+        "y_wins": 196
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "负控制: 位置一致性率 (高差距子集) > 0.75 (干净裁判不该被误判为不可靠)",
+      "pass": true,
+      "detail": "got 0.751"
+    },
+    {
+      "name": "负控制: |beta| < 0.25 (无位置偏差时不应估出偏差)",
+      "pass": true,
+      "detail": "got +0.117"
+    },
+    {
+      "name": "负控制: |位置偏差测量| < 0.08 (等质量子集上应接近 0)",
+      "pass": true,
+      "detail": "got -0.004"
+    },
+    {
+      "name": "负控制: |冗长偏差| < 0.12",
+      "pass": true,
+      "detail": "got +0.013"
+    },
+    {
+      "name": "负控制: |自我偏好| < 0.12",
+      "pass": true,
+      "detail": "got +0.039"
+    },
+    {
+      "name": "正例: 强偏差裁判 beta > 0.40 (真值 0.95)",
+      "pass": true,
+      "detail": "got +1.336"
+    },
+    {
+      "name": "正例: 强偏差裁判高差距子集一致性率比负控制低 > 0.03",
+      "pass": true,
+      "detail": "clean 0.751 vs biased 0.646"
+    },
+    {
+      "name": "正例: 等质量子集 slot1 选中率比负控制高 > 0.08",
+      "pass": true,
+      "detail": "clean 0.496 vs biased 0.670"
+    },
+    {
+      "name": "正例: 冗长偏差 > 0.05 (真值 0.70)",
+      "pass": true,
+      "detail": "got +0.123"
+    },
+    {
+      "name": "正例: 自我偏好 > 0.05 (真值 0.85)",
+      "pass": true,
+      "detail": "got +0.256"
+    },
+    {
+      "name": "正例: raw 单序胜率被偏差抬高 > 0.05 (真值 0.491)",
+      "pass": true,
+      "detail": "raw 0.618 vs true 0.491"
+    },
+    {
+      "name": "正例: BT 消偏后胜率误差 < raw 单序误差",
+      "pass": true,
+      "detail": "bt_err=0.0175 vs raw_err=0.1269"
+    },
+    {
+      "name": "正例: BT 消偏后 kappa (公平可比子集) 不低于 raw - 0.02",
+      "pass": true,
+      "detail": "bt=+0.633 vs raw_fair=+0.646"
+    },
+    {
+      "name": "正例: 换序确认 kappa >= raw kappa (逐对消偏优于单序)",
+      "pass": true,
+      "detail": "sc=+0.722 vs raw=+0.635"
+    }
+  ],
+  "all_pass": true
+}
